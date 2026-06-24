@@ -9,7 +9,7 @@ class PlantController extends Controller
 {
     public function index()
     {
-        return "Show all Plants";
+        return view('Product/plant');
     }
 
     public function getPlantsByType(String $type)
