@@ -1,26 +1,16 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Products\PlantController;
-use App\Http\Controllers\ShopController;
+use App\Http\Controllers\AuthorController;
+use App\Http\Controllers\BookController;
+
 
 Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/about', function () {
-    return "About";
-});
+Route::get('/authors/insert/{name}', [AuthorController::class, 'insert']);
+Route::get('/authors', [AuthorController::class, 'index']);
 
-Route::get('/admin/{user?}', function ($user="Guest") {
-    return "Admin $user";
-});
-
-Route::get('/user/{name?}', function ($name="Guest") {
-    return (redirect()->route('admin', $name));
-});
-
-Route::get('/products',[PlantController::class,'index']);
-Route::get('/products/{type}',[PlantController::class,'getPlantsByType']);
-
-Route:: get('/shop', [ShopController::class, 'index']);
+Route::get('/books/insert/{title}/{price}/{image}/{release_date}/{author_id}', [BookController::class, 'insert']);
+Route::get('/books', [BookController::class, 'index']);
