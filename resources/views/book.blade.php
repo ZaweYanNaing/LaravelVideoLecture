@@ -14,6 +14,7 @@
             <th>Image</th>
             <th>Release Date</th>
             <th>Author ID</th>
+            <th>Categories</th>
         </tr>
         @foreach ($books as $book)
         <tr>
@@ -23,6 +24,11 @@
             <td>{{ $book->image }}</td>
             <td>{{ $book->release_date }}</td>
             <td>{{ $book->author_id }}</td>
+            <td>
+                @foreach ($book->categories as $category)
+                    {{ $category->category_name }}{{ !$loop->last ? ', ' : '' }}
+                @endforeach
+            </td>   
         </tr>
         @endforeach
     </table>

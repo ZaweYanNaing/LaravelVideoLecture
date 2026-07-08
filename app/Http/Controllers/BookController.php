@@ -26,4 +26,16 @@ class BookController extends Controller
         $books = Book::all();
         return view('book')->with('books', $books);
     }
+
+    public function setCategory($bookId, $categoryId)
+    {
+        $book = Book::find($bookId);
+        if (!$book) {
+            return "Book not found.";
+        }
+
+        $book->categories()->attach([$categoryId]);
+
+        return "Category assigned to book successfully.";
+    }
 }

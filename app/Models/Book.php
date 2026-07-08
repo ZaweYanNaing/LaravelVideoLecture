@@ -10,5 +10,9 @@ class Book extends Model
     {
         return $this->belongsTo(Author::class);
     }
-    
+
+    public function categories()
+    {
+        return $this->belongsToMany(Category::class, 'books_category');
+    }
 }
