@@ -29,3 +29,9 @@ Route::get('/managers/insert/{name}/{email}/{phone}/{shop_id}', [ManagerControll
 
 Route::get('/shops/update/{id}/{name}/{city}',[ShopController::class,'updateById']);
 Route::get('/shops/insertUpdate',[ShopController::class,'insertUpdate']);
+
+
+
+Route::get('/shops/delete', function(){
+    return "AllDeleted";
+});
