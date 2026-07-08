@@ -4,6 +4,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthorController;
 use App\Http\Controllers\BookController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\ShopController;
+use App\Http\Controllers\ManagerController;
 
 
 Route::get('/', function () {
@@ -20,7 +22,10 @@ Route::get('/categories/insert/{category_name}', [CategoryController::class, 'in
 Route::get('/books/assign-category/{bookId}/{categoryId}', [BookController::class, 'setCategory']);
 
 
-Route::get('/shops', [App\Http\Controllers\ShopController::class, 'index']);
-Route::get('/shops/insert/{name}/{city}', [App\Http\Controllers\ShopController::class, 'insert']);
-Route::get('/managers', [App\Http\Controllers\ManagerController::class, 'index']);
-Route::get('/managers/insert/{name}/{email}/{phone}/{shop_id}', [App\Http\Controllers\ManagerController::class, 'insert']);
+Route::get('/shops', [ShopController::class, 'index']);
+Route::get('/shops/insert/{name}/{city}', [ShopController::class, 'insert']);
+Route::get('/managers', [ManagerController::class, 'index']);
+Route::get('/managers/insert/{name}/{email}/{phone}/{shop_id}', [ManagerController::class, 'insert']);
+
+Route::get('/shops/update/{id}/{name}/{city}',[ShopController::class,'updateById']);
+Route::get('/shops/insertUpdate',[ShopController::class,'insertUpdate']);

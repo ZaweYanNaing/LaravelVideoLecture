@@ -24,5 +24,37 @@ class ShopController extends Controller
         return "Inserted shop with ID: " . $insertedId;
     }
 
+    public function updateById($id,$name,$city)
+    {
+        $shop= Shop::find($id);
+        $shop->name=$name;
+        $shop->city=$city;
+        $shop->save();
+
+        return $shop;
+    }
+
+    public function updateByName($name,$newCity)
+    {
+        $shop= Shop::where("name",$name);
+        $shop->city=$newCity;
+        $shop->save();
+    }
+
+    public function insertUpdate()
+    {
+        Shop::upsert(
+            [
+                ["name"=>"branch2","city"=>"Mandalay"],
+                ["name"=>"branch3","city"=>"Yangon"]
+            ],
+            ["name"],
+            ["city"]
+
+        );
+
+        return Shop::all();
+    }
+
     
 }
